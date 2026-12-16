@@ -1,0 +1,54 @@
+---
+title: "template_projet_R"
+format: html
+editor: visual
+---
+
+# {NOM DU PROJET}
+
+## Pré-spécification du projet
+
+blablabla
+
+### Liste des tables:
+
+| Nom de la table | Description | Autres commentaires |
+|:-----------------------|:-----------------------|:-----------------------|
+| COHORT_NIR_XXX | Cohorte de base : XXX | Jumeaux présents |
+| COHORT_XXX | Cohorte de base : Sans jumeaux, sans prévalents et sans jumeaux | Jumeaux retirés |
+| INDICATION_XXX | Cohorte de base avec indication du critère d'inclusion |  |
+
+### Import des librairies
+
+```{r}
+
+chemin_dossier<- "~/sasdata1/rdata/0_Script"
+fichiers <- c(
+  "sndsTools.R",
+  "extract_ccam.R"
+  
+)
+
+if (!exists(".deja_sources")) .deja_sources <- character(0)
+
+for (f in fichiers) {
+  if (!(f %in% .deja_sources)) {
+    source(file.path(chemin_dossier,f))
+    .deja_sources <- c(.deja_sources, f)
+  }
+}
+```
+
+### Paramètres de base
+
+```{r}
+conn <- connect_oracle()
+
+# Date sous format "AAAA-MM-DD"
+start_date <- as.Date("2010-01-01")
+end_date <- as.Date("2025-01-01")
+
+```
+
+## Début des extractions
+
