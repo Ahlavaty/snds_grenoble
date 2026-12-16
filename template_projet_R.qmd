@@ -22,10 +22,11 @@ blablabla
 
 ```{r}
 
-chemin_dossier<- "~/sasdata1/rdata/0_Script"
+chemin_dossier<- "~/sasdata1/XXX"
 fichiers <- c(
   "sndsTools.R",
   "extract_ccam.R"
+#' Ajouter alors les autres fichiers si vous voulez
   
 )
 
